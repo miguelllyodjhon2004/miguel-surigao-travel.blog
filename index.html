@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ig: migo.jb @Surigao</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+    --primary:#0077b6;
+    --secondary:#00b4d8;
+    --bg:#f8fbff;
+    --text:#333;
+}
+body.dark{
+    --bg:#0f172a;
+    --text:#f1f5f9;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+#progress{
+    position:fixed;
+    top:0;
+    left:0;
+    height:5px;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    width:0%;
+    z-index:2000;
+}
+nav{
+    position:fixed;
+    width:100%;
+    padding:20px 10%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,0.6);
+    backdrop-filter:blur(12px);
+    z-index:1000;
+}
+body.dark nav{
+    background:rgba(15,23,42,0.8);
+}
+nav h2{
+    font-family:'Playfair Display',serif;
+    color:var(--primary);
+}
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+nav ul li a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:500;
+}
+.toggle{
+    cursor:pointer;
+    padding:8px 15px;
+    border-radius:20px;
+    background:var(--primary);
+    color:white;
+    border:none;
+}
+
+/* HERO */
+.hero{
+    position: relative;
+    height: 100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    overflow:hidden;
+    color:white;
+}
+.animated-gradient{
+    position:absolute;
+    inset:0;
+    background: linear-gradient(270deg, #004466, #0077b6, #00b4d8, #006699, #003355);
+    background-size: 800% 800%;
+    animation: oceanColors 20s ease infinite;
+    z-index:0;
+}
+@keyframes oceanColors{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+.wave{
+    position:absolute;
+    width:200%;
+    height:120px;
+    background: rgba(255,255,255,0.2);
+    border-radius:50% 50% 50% 50%;
+    opacity:0.5;
+    bottom:0;
+    z-index:1;
+    animation-timing-function: linear;
+}
+.wave1{ animation: wave1 6s infinite linear; }
+.wave2{ bottom:15px; opacity:0.35; animation: wave2 10s infinite linear; }
+.wave3{ bottom:30px; opacity:0.25; animation: wave3 14s infinite linear; }
+@keyframes wave1{ 0%{transform:translateX(0) translateY(0) scaleX(1);} 50%{transform:translateX(-50%) translateY(5px) scaleX(1.05);} 100%{transform:translateX(0) translateY(0) scaleX(1);} }
+@keyframes wave2{ 0%{transform:translateX(0) translateY(0) scaleX(1);} 50%{transform:translateX(-50%) translateY(10px) scaleX(1.1);} 100%{transform:translateX(0) translateY(0) scaleX(1);} }
+@keyframes wave3{ 0%{transform:translateX(0) translateY(0) scaleX(1);} 50%{transform:translateX(-50%) translateY(15px) scaleX(1.15);} 100%{transform:translateX(0) translateY(0) scaleX(1);} }
+.hero h1{ position:relative; z-index:2; font-family:'Playfair Display', serif; font-size:60px; animation:fadeSlide 2s ease; }
+.hero p{ position:relative; z-index:2; font-family:'Poppins', sans-serif; font-size:20px; margin-top:15px; animation:fadeSlide 3s ease; }
+@keyframes fadeSlide{ from{opacity:0; transform:translateY(40px);} to{opacity:1; transform:translateY(0);} }
+
+/* SECTION */
+section{
+    padding:60px 10% 40px 10%;
+}
+
+/* BLOG */
+.blog{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+}
+.blog img{width:100%; border-radius:20px; transition:0.4s;}
+.blog img:hover{transform:scale(1.05);}
+.sidebar{
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.5);
+    backdrop-filter:blur(10px);
+}
+body.dark .sidebar{background:rgba(30,41,59,0.6);}
+.quote{
+    margin:15px 0;
+    padding:12px 18px;
+    background:rgba(0,116,166,0.1);
+    border-left:4px solid #0077b6;
+    font-style:italic;
+}
+
+/* GALLERY */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.gallery-item{
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+}
+.gallery-item img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: 0.4s;
+}
+.caption{
+    text-align:center;
+    margin-top:10px;
+    font-style:italic;
+    color:#555;
+}
+
+/* TRAVEL GUIDE SECTIONS */
+.guide, .food, .attractions{
+    padding:50px 5%;
+}
+.section-title{
+    text-align:center;
+    font-size:28px;
+    margin-bottom:30px;
+    font-family:'Playfair Display',serif;
+}
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.card{
+    background:rgba(255,255,255,0.6);
+    padding:20px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-6px);
+}
+body.dark .card{
+    background:rgba(30,41,59,0.6);
+}
+.card img{
+    width:100%;
+    border-radius:15px;
+    object-fit:cover;
+    margin-bottom:10px;
+}
+
+/* CONTACT */
+.contact{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+    text-align:center;
+}
+.contact form{
+    max-width:600px;
+    margin:auto;
+    margin-top:20px;
+}
+.contact input,
+.contact textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border:none;
+    border-radius:10px;
+}
+.contact button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:var(--primary);
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#023e8a;
+    color:white;
+}
+
+/* Reveal Animation */
+.hidden{
+    opacity:0;
+    transform:translateY(40px);
+}
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* DARK MODE TEXT ADJUSTMENTS */
+body.dark .caption { color: #e0e0e0; }
+body.dark .quote { background: rgba(0,116,166,0.2); border-left:4px solid #00b4d8; color: #f1f5f9; }
+body.dark .sidebar p { color:#f1f5f9; }
+body.dark .blog h2 { color:#ffffff; }
+body.dark .blog p { color:#e0e0e0; }
+body.dark nav h2 { color: #00b4d8; }
+
+/* Smooth transition for dark/light mode */
+body, .caption, .quote, .sidebar p, .blog h2, .blog p, nav h2 {
+    transition: color 0.3s ease, background 0.3s ease;
+}
+
+/* MEDIA QUERIES FOR MOBILE */
+@media(max-width:900px){
+    .blog{grid-template-columns:1fr; gap:20px;}
+    .card-grid{grid-template-columns:1fr; gap:15px;}
+    .hero h1{font-size:42px;}
+    .hero p{font-size:16px;}
+}
+@media(max-width:600px){
+    .gallery{gap:15px;}
+}
+    /* MOBILE NAVIGATION */
+@media(max-width:768px){
+    nav ul{
+        flex-direction: column;
+        gap:10px;
+        position: absolute;
+        top:70px;
+        right: 10%;
+        background:rgba(255,255,255,0.9);
+        padding:10px 20px;
+        border-radius:15px;
+        display:none; /* hidden by default */
+    }
+    body.dark nav ul{
+        background:rgba(15,23,42,0.9);
+    }
+    nav ul.show-menu{
+        display:flex;
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+    <h2>Travel Blog</h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="toggle" onclick="toggleMode()">🌙</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="animated-gradient"></div>
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+    <h1>Surigao del Sur 🌊</h1>
+    <p>Crystal clear waters and extreme rides I will never forget.</p>
+</section>
+
+<!-- STORY -->
+<section id="story" class="hidden">
+    <div class="blog">
+        <div>
+            <img src="surigao2.jpg" alt="Beach Adventure">
+            <h2 style="margin-top:20px;">The Adventure</h2>
+            <p>The waters in Surigao del Sur were unbelievably clear— like swimming in glass. Every moment felt magical.</p>
+            <div class="quote">"I just got back from the beach in Surigao, and the waves were unbelievably calm. They rolled in so gently, like the sea was breathing in slow motion. It felt like the ocean was hugging the shore instead of crashing into it."</div>
+            <div class="quote">"The water was so clear I could see my feet even when I was waist-deep. The waves barely made a sound, just a soft hush against the sand. It was the kind of peaceful that makes you forget your phone exists."</div>
+            <div class="quote">"Walking along the shoreline felt like stepping into a slow, dreamy movie scene. The sea moved lazily under the golden afternoon light. Even the wind seemed careful not to disturb the calm."</div>
+            <div class="quote">"I expected strong waves, but Surigao surprised me with its gentleness. The ocean swayed softly, almost like it was lulling everyone to rest. It made floating feel effortless and safe."</div>
+            <div class="quote">"As the sun started to set, the water reflected soft pink and orange colors. The waves continued their quiet rhythm, steady and comforting. I left the beach feeling lighter, like the sea washed more than just the sand off me."</div>
+        </div>
+        <div class="sidebar">
+            <h3>Highlights</h3>
+            <p>🌊 Clear turquoise waters</p>
+            <p>🚤 Extreme boat rides</p>
+            <p>🌅 Golden sunsets</p>
+            <p>📸 Perfect travel memories</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="hidden">
+    <h2 style="text-align:center;margin-bottom:18px;">Photo Moments 📸</h2>
+    <div class="gallery">
+        <div class="gallery-item"><img src="surigao3.jpeg"><p class="caption">''A boat ride through the blue paradise''.</p></div>
+        <div class="gallery-item"><img src="surigao4.jpeg"><p class="caption">''Taupe sandy shore with sea breeze and palm trees.''</p></div>
+        <div class="gallery-item"><img src="surigao5.jpeg"><p class="caption">''Flowers and colorful gardens at Alameda Farm''.</p></div>
+        <div class="gallery-item"><img src="surigao6.jpeg"><p class="caption">''Serene blue and clear waters feels very tropical.''</p></div>
+        <div class="gallery-item"><img src="surigao7.jpeg"><p class="caption">''Palm trees are very symbol of lush beaches.''</p></div>
+        <div class="gallery-item"><img src="surigao8.jpeg"><p class="caption">''Night life by the beach.''</p></div>
+        <div class="gallery-item"><img src="surigao9.jpeg"><p class="caption">''A thrilling high speed boat ride.''</p></div>
+        <div class="gallery-item"><img src="surigao10.jpeg"><p class="caption">''A little mini cruise by the waters in the afternoon.''</p></div>
+        <div class="gallery-item"><img src="surigao11.jpeg"><p class="caption">''The excitement on the plane ride to vacation.''</p></div>
+    </div>
+</section>
+
+<!-- HOW TO GET THERE -->
+<section class="guide hidden">
+    <h2 class="section-title">How To Get To Surigao del Sur ✈️</h2>
+    <div class="card-grid">
+        <div class="card">
+            <h3>From NAIA (Manila)</h3>
+            <p>Fly from Ninoy Aquino International Airport (NAIA) to Butuan Airport (BXU). Airlines like Cebu Pacific and Philippine Airlines offer daily flights.</p>
+        </div>
+        <div class="card">
+            <h3>Butuan to Surigao del Sur</h3>
+            <p>From Butuan Airport, take a van or bus going to Bislig City (approx. 3–4 hours travel time).</p>
+        </div>
+        <div class="card">
+            <h3>Alternative Route</h3>
+            <p>You may also fly directly to Surigao Airport (SUG) then take land transport going south to Bislig.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOD -->
+<section class="food hidden">
+    <h2 class="section-title">Must-Try Foods in Surigao 🍜</h2>
+    <div class="card-grid">
+        <div class="card"><img src="food1.jpeg"><h3>Kinilaw</h3><p>Fresh raw fish marinated in vinegar, onions, ginger, and chili.</p></div>
+        <div class="card"><img src="food2.jpeg"><h3>Grilled Seafood</h3><p>Freshly caught fish, squid, and shrimp grilled by the beach.</p></div>
+        <div class="card"><img src="food3.jpeg"><h3>Lechon Belly</h3><p>Crispy roasted pork served during special occasions.</p></div>
+        <div class="card"><img src="food4.jpeg"><h3>Panyalam</h3><p>A local sweet delicacy made of rice flour and brown sugar.</p></div>
+    </div>
+</section>
+
+<!-- ATTRACTIONS -->
+<section class="attractions hidden">
+    <h2 class="section-title">Top Tourist Attractions 🌊</h2>
+    <div class="card-grid">
+        <div class="card"><img src="enchanted.jpeg"><h3>Enchanted River (Hinatuan)</h3><p>A crystal-clear deep blue river known for its mysterious depth and protected marine sanctuary.</p></div>
+        <div class="card"><img src="surigao4.jpeg"><h3>Britania Islands</h3><p>A group of stunning white sand islands perfect for island hopping.</p></div>
+        <div class="card"><img src="tinuyan.jpeg"><h3>Tinuy-an Falls</h3><p>Known as the "Little Niagara Falls of the Philippines," located in Bislig City.</p></div>
+        <div class="card"><img src="surigao5.jpeg"><h3>Alameda Farm</h3><p>A colorful flower garden destination perfect for relaxing walks.</p></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact hidden" id="contact">
+    <h2>Contact Me ✉️</h2>
+    <p>Want to know more about my Surigao del Sur experience?</p>
+    <form id="contactForm" onsubmit="event.preventDefault(); alert('Message sent!');">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Ask about my travel..." required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    © 2025 Surigao Travel Moments | Made with migo 💙
+</footer>
+
+<script>
+function toggleMode(){
+    document.body.classList.toggle("dark");
+}
+
+/* Scroll Reveal */
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+document.querySelectorAll(".hidden").forEach(el=>observer.observe(el));
+
+/* Scroll Progress */
+window.onscroll = function(){
+    let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let scrolled = (winScroll / height) * 100;
+    document.getElementById("progress").style.width = scrolled + "%";
+};
+
+/* Contact Form Reset */
+function sendMessage(event){
+    event.preventDefault();
+    alert('Message Sent! 😊');
+    document.getElementById('contactForm').reset();
+}
+
+/* MOBILE NAVIGATION TOGGLE */
+const navToggle = document.querySelector(".toggle");
+const navMenu = document.querySelector("nav ul");
+
+navToggle.addEventListener("click", function(e){
+    if(window.innerWidth <= 768){
+        navMenu.classList.toggle("show-menu");
+    } else {
+        toggleMode(); // keep moon icon for desktop
+    }
+});
+</script>
+
+</body>
+</html>
